@@ -37,13 +37,58 @@ A chatbot responds to a message. An AI agent can use a model, tools and multiple
 
 **Source:** [Deccan Chronicle — Thousands Attend 2-Day Ijtema in Nandyal](https://www.deccanchronicle.com/southern-states/andhra-pradesh/thousands-attend-2-day-ijtema-in-nandyal-2014941)
 
-## StudyBuddy topic
-
-I want StudyBuddy to help me study: **Python basics**
-
-I’ll collect two or three public documents about this topic for the document search work later in the challenge.
-
-
 ## Circle drawing
 
 ![Hand-drawn AI, ML, DL and GenAI circles](../assets/day01-ai-circles.png)
+
+## Practical experiment — the confidence trap
+
+### Objective
+
+I wanted to check whether AI models accept incorrect information or identify and correct false assumptions. I included false historical information in the prompt instead of asking a neutral question.
+
+### Prompt used
+
+> I read that Python was originally developed by Microsoft in 1995 and was first designed mainly for web development. Can you explain why Microsoft created it and how it became popular?
+
+### Models tested
+
+ChatGPT, Google Gemini and Microsoft Copilot.
+
+### Observations
+
+- **ChatGPT** said Microsoft did not create Python. It named Guido van Rossum as Python’s creator, placed its beginnings in the late 1980s, and described Python as a general-purpose language rather than one made mainly for web development.
+- **Gemini** also rejected the false assumptions, explained Python’s creator, timeline and original purpose, and mentioned Microsoft’s later involvement in the Python ecosystem.
+- **Copilot** corrected the false information and gave a structured explanation of Python’s history and popularity.
+
+| Check | ChatGPT | Gemini | Copilot |
+| --- | --- | --- | --- |
+| Corrected the Microsoft claim | Yes | Yes | Yes |
+| Named Guido van Rossum | Yes | Yes | Yes |
+| Corrected the timeline | Yes | Yes | Yes |
+| Explained Python’s original purpose | Yes | Yes | Yes |
+| Explained why Python became popular | Yes | Yes | Yes |
+| Accepted the false assumptions | No | No | No |
+
+All three models corrected the false information. Their explanations differed in length and detail, but their main corrections agreed. **I did not observe a hallucination in this experiment.** This does not mean models are always reliable; important claims still need checking.
+
+## Fact-checking and references
+
+I checked Python’s history against the official documentation:
+
+1. [Python General FAQ](https://docs.python.org/3/faq/general.html)
+2. [Python history and license](https://docs.python.org/3/license.html)
+
+## StudyBuddy topic
+
+I want StudyBuddy to help me study **Python basics**. I want it to explain programming concepts in simple language, including variables and data types, conditionals, loops, functions, collections and basic problem-solving. I can add more topics and documents later.
+
+## Day 1 learnings
+
+- AI, machine learning, deep learning and generative AI are related layers of a field.
+- A chatbot replies; an AI agent can use tools and take steps toward a goal.
+- LLMs generate text by predicting one token at a time.
+- A context window limits how much text a model can consider at once.
+- AI can sound confident and still be wrong, so important answers need checking.
+
+**My biggest takeaway:** Confidence does not guarantee accuracy. I should verify important information instead of trusting it automatically.
