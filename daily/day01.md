@@ -1,65 +1,58 @@
-# Day 1 — What is an AI agent?
+# Day 1 — Understanding AI Agents
 
-## AI, ML, deep learning and generative AI
+**Challenge:** 14 Days of AI Agents — Phase 1  
+**Project:** StudyBuddy  
+**Learning domain:** AI agents and agentic AI
 
-These terms describe layers of a field:
+## 1. AI, machine learning, deep learning and generative AI
 
-- **Artificial intelligence (AI):** Software doing tasks that normally need human reasoning. A rule-based chess program and a route-planning system are examples.
-- **Machine learning (ML):** A type of AI that learns patterns from data. A spam filter and a movie recommendation system are examples.
-- **Deep learning (DL):** Machine learning that uses multi-layer neural networks. Speech recognition and face recognition are examples.
-- **Generative AI:** Models that create new text, images, audio or other content. ChatGPT writing an explanation and an image model creating a picture are examples.
+- **Artificial intelligence (AI):** Making computers perform tasks that normally require human intelligence.
+- **Machine learning (ML):** A part of AI where computers learn patterns from data.
+- **Deep learning (DL):** A part of machine learning that uses multi-layer neural networks.
+- **Generative AI:** AI that can generate new content such as text, images, audio and code.
 
-Each circle fits inside the one before it: generative AI is part of deep learning, which is part of machine learning, which is part of AI.
+Generative AI is part of deep learning, which is part of machine learning, which is part of AI.
 
-## Chatbot and agent
+![AI, ML, DL and Generative AI relationship](../assets/day01-ai-circles.png)
 
-A chatbot responds to a message. An AI agent can use a model, tools and multiple steps to work toward a goal. For example, a chatbot can explain a calendar reminder; an agent could check a calendar and create the reminder.
+## 2. AI chatbot vs AI agent
 
-## Chatbot test
+An AI chatbot mainly responds to questions and instructions. An AI agent can work toward a goal, decide on steps, use tools and take actions to complete a task.
 
-**Question I asked:** Explain Python lists with a simple real-world example.
+**Example:** A chatbot can explain how to make a study timetable. An agent could check available time, create a timetable and add it to a calendar using tools.
 
-**Answer 1:** ChatGPT explained Python lists using a shopping list containing Milk, Bread and Eggs.
+## 3. How large language models work
 
-**Answer 2:** ChatGPT explained the same concept using a fruit list containing Apple, Banana and Mango.
+A large language model (LLM) is trained on data to learn patterns in language. Given a prompt, it predicts the next token based on the tokens before it, then repeats that process to generate a response.
 
-**What changed between the two answers:** Both answers explained the same concept correctly, but the examples and wording were different. This showed me that a chatbot can generate different responses to the same question.
+LLM training commonly includes pre-training on large text collections, followed by instruction tuning. Some models are further tuned using human feedback or preferences; the exact process varies by model.
 
-## Hallucination check
+- **Tokens:** Small pieces of text that a model processes. A token can be a word, part of a word or punctuation.
+- **Context window:** The amount of information a model can consider while generating a response.
+- **Hallucination:** Information that sounds convincing but is incorrect, unsupported or made up.
 
-**Question I asked:** Was the Deeniyat Tabligh Ijtema near Shanthiram Medical College in Nandyal held for three days, from December 17 to 19, 2026?
+## 4. Practical experiments — checking AI answers
 
-**ChatGPT's answer:** No. It was a two-day gathering scheduled for December 17 and 18, 2026.
+### Same question twice
 
-**What I found when I checked it:** I verified the information using a Deccan Chronicle report published on December 17, 2026. It confirmed the event dates as December 17 and 18.
+**Question:** Explain Python lists with a simple real-world example.
 
-**Observation:** The question contained an incorrect assumption, but ChatGPT corrected it. The answer matched the news report, so I did not find a hallucination in this test.
+- **Answer 1:** ChatGPT used a shopping list containing Milk, Bread and Eggs.
+- **Answer 2:** ChatGPT used a fruit list containing Apple, Banana and Mango.
 
-**Source:** [Deccan Chronicle — Thousands Attend 2-Day Ijtema in Nandyal](https://www.deccanchronicle.com/southern-states/andhra-pradesh/thousands-attend-2-day-ijtema-in-nandyal-2014941)
+Both answers explained the same concept correctly, but the examples and wording differed. This showed me that a chatbot can give different responses to the same question.
 
-## Circle drawing
+### The confidence trap
 
-![Hand-drawn AI, ML, DL and GenAI circles](../assets/day01-ai-circles.png)
-
-## Practical experiment — the confidence trap
-
-### Objective
-
-I wanted to check whether AI models accept incorrect information or identify and correct false assumptions. I included false historical information in the prompt instead of asking a neutral question.
-
-### Prompt used
+I wanted to check whether AI models accept incorrect information or identify and correct false assumptions. I included incorrect historical information in the prompt:
 
 > I read that Python was originally developed by Microsoft in 1995 and was first designed mainly for web development. Can you explain why Microsoft created it and how it became popular?
 
-### Models tested
+**Models tested:** ChatGPT, Google Gemini and Microsoft Copilot.
 
-ChatGPT, Google Gemini and Microsoft Copilot.
-
-### Observations
-
-- **ChatGPT** said Microsoft did not create Python. It named Guido van Rossum as Python’s creator, placed its beginnings in the late 1980s, and described Python as a general-purpose language rather than one made mainly for web development.
-- **Gemini** also rejected the false assumptions, explained Python’s creator, timeline and original purpose, and mentioned Microsoft’s later involvement in the Python ecosystem.
-- **Copilot** corrected the false information and gave a structured explanation of Python’s history and popularity.
+- **ChatGPT** said Microsoft did not create Python, named Guido van Rossum as its creator, and described Python as a general-purpose language.
+- **Gemini** also corrected the assumptions and mentioned Microsoft’s later involvement in the Python ecosystem.
+- **Copilot** corrected the false information and explained Python’s history and popularity.
 
 | Check | ChatGPT | Gemini | Copilot |
 | --- | --- | --- | --- |
@@ -67,28 +60,53 @@ ChatGPT, Google Gemini and Microsoft Copilot.
 | Named Guido van Rossum | Yes | Yes | Yes |
 | Corrected the timeline | Yes | Yes | Yes |
 | Explained Python’s original purpose | Yes | Yes | Yes |
-| Explained why Python became popular | Yes | Yes | Yes |
 | Accepted the false assumptions | No | No | No |
 
-All three models corrected the false information. Their explanations differed in length and detail, but their main corrections agreed. **I did not observe a hallucination in this experiment.** This does not mean models are always reliable; important claims still need checking.
+All three corrected the false information. Their explanations differed in length and detail, but their main corrections agreed. **I did not observe a hallucination in these responses.** This does not mean models are always reliable; important claims still need checking.
 
-## Fact-checking and references
+### Local fact check
 
-I checked Python’s history against the official documentation:
+**Question:** Was the Deeniyat Tabligh Ijtema near Shanthiram Medical College in Nandyal held for three days, from December 17 to 19, 2026?
+
+**ChatGPT’s answer:** No. It was a two-day gathering scheduled for December 17 and 18, 2026.
+
+I checked a [Deccan Chronicle report](https://www.deccanchronicle.com/southern-states/andhra-pradesh/thousands-attend-2-day-ijtema-in-nandyal-2014941) published on December 17, 2026. It confirms the event dates as December 17 and 18. The question contained an incorrect assumption, but the answer matched the report; I did not find a hallucination in this check.
+
+## 5. References
+
+I cross-checked Python’s history using:
 
 1. [Python General FAQ](https://docs.python.org/3/faq/general.html)
-2. [Python history and license](https://docs.python.org/3/license.html)
+2. [Python History and License](https://docs.python.org/3/license.html)
 
-## StudyBuddy topic
+## 6. StudyBuddy project direction
 
-I want StudyBuddy to help me study **AI agents and large language models**. I want it to explain how agents use tools, make decisions, and work through tasks, and to help me revise the ideas in my notes. I can add other topics later.
+I chose **AI agents and agentic AI** as StudyBuddy’s learning domain. Python will remain my implementation language.
 
-## Day 1 learnings
+StudyBuddy will gradually become an AI-powered study assistant that helps students understand technical concepts and learn from their own study materials.
+
+Planned capabilities:
+
+- Explain technical concepts in simple language.
+- Answer questions using uploaded learning documents.
+- Summarize technical materials.
+- Generate quizzes and practice questions.
+- Use tools for useful study-related tasks.
+- Maintain relevant learning context and progress.
+
+These are planned features, not completed implementations. I’ll explore LLMs, prompts, APIs and tool calling, embeddings, vector databases, RAG and agent frameworks throughout the challenge.
+
+## 7. Day 1 learnings
 
 - AI, machine learning, deep learning and generative AI are related layers of a field.
-- A chatbot replies; an AI agent can use tools and take steps toward a goal.
-- LLMs generate text by predicting one token at a time.
-- A context window limits how much text a model can consider at once.
-- AI can sound confident and still be wrong, so important answers need checking.
+- A chatbot responds; an agent can use tools and take steps toward a goal.
+- LLMs generate responses through next-token prediction.
+- Tokens and context windows affect how models process text.
+- AI can sound confident and still be wrong, so important answers need verification.
+- Different models may respond differently to the same prompt.
 
-**My biggest takeaway:** Confidence does not guarantee accuracy. I should verify important information instead of trusting it automatically.
+**My biggest takeaway:** Confidence does not guarantee accuracy. I should question and verify important information instead of trusting it automatically.
+
+**Day 1 status:** Learning notes and practical experiments recorded. No hallucination was observed in the checks above.
+
+**Next:** Day 2 — Continue exploring the fundamentals of AI agents.
