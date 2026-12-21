@@ -30,3 +30,8 @@ A chatbot responds to a message. An AI agent can use a model, tools and multiple
 I want StudyBuddy to help me study: **[Choose your topic]**
 
 I’ll collect two or three public documents about this topic for the document search work later in the challenge.
+
+
+## Circle drawing
+
+![Hand-drawn AI, ML, DL and GenAI circles](../assets/day01-ai-circles.png)
