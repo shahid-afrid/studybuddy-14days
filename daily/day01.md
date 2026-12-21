@@ -17,17 +17,29 @@ A chatbot responds to a message. An AI agent can use a model, tools and multiple
 
 ## Chatbot test
 
-**Question I asked:** [Write the question you used]
+**Question I asked:** Explain Python lists with a simple real-world example.
 
-**What changed between the two answers:** [Note a difference, or say they were similar]
+**Answer 1:** ChatGPT explained Python lists using a shopping list containing Milk, Bread and Eggs.
 
-**Hallucination check:** [Write the local or recent fact you asked about]
+**Answer 2:** ChatGPT explained the same concept using a fruit list containing Apple, Banana and Mango.
 
-**What I found when I checked it:** [Record the answer and the source you used to verify it]
+**What changed between the two answers:** Both answers explained the same concept correctly, but the examples and wording were different. This showed me that a chatbot can generate different responses to the same question.
+
+## Hallucination check
+
+**Question I asked:** Was the Deeniyat Tabligh Ijtema near Shanthiram Medical College in Nandyal held for three days, from December 17 to 19, 2026?
+
+**ChatGPT's answer:** No. It was a two-day gathering scheduled for December 17 and 18, 2026.
+
+**What I found when I checked it:** I verified the information using a Deccan Chronicle report published on December 17, 2026. It confirmed the event dates as December 17 and 18.
+
+**Observation:** The question contained an incorrect assumption, but ChatGPT corrected it. The answer matched the news report, so I did not find a hallucination in this test.
+
+**Source:** [Deccan Chronicle — Thousands Attend 2-Day Ijtema in Nandyal](https://www.deccanchronicle.com/southern-states/andhra-pradesh/thousands-attend-2-day-ijtema-in-nandyal-2014941)
 
 ## StudyBuddy topic
 
-I want StudyBuddy to help me study: **[Choose your topic]**
+I want StudyBuddy to help me study: **Python basics**
 
 I’ll collect two or three public documents about this topic for the document search work later in the challenge.
 
