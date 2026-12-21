@@ -81,7 +81,7 @@ I checked Python’s history against the official documentation:
 
 ## StudyBuddy topic
 
-I want StudyBuddy to help me study **Python basics**. I want it to explain programming concepts in simple language, including variables and data types, conditionals, loops, functions, collections and basic problem-solving. I can add more topics and documents later.
+I want StudyBuddy to help me study **AI agents and large language models**. I want it to explain how agents use tools, make decisions, and work through tasks, and to help me revise the ideas in my notes. I can add other topics later.
 
 ## Day 1 learnings
 
