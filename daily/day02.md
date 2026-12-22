@@ -19,12 +19,14 @@ The `day02_demo.py` script asks the same question with a patient teacher, a stri
 
 ## Experiment results
 
-Run `python day02_demo.py` after adding a Groq key to `.env`. Record the actual replies and observations here after running it.
+I ran `python day02_demo.py` with the question “Explain what an LLM is in 3 short lines.”
 
-- Patient teacher
-- Strict examiner
-- Cricket friend
-- Temperature 0 compared with 1
+- The patient teacher expanded the abbreviation and compared the model to a text-reading robot.
+- The strict examiner used terms such as “text corpora” and “NLP” and listed applications.
+- The cricket friend compared the model to a seasoned commentator learning from past matches. The “scorecard” of past games was my favourite example.
+- At temperature 0, the teacher gave three short bullet points. At temperature 1, it used paragraphs and a chatbot analogy. Both replies covered the same basic idea. This single comparison cannot establish a consistent pattern.
+
+The first attempt hit a Windows console encoding error while printing the reply. I set UTF-8 output in the demo and reran it successfully.
 
 ## References
 
