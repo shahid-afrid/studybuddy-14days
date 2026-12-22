@@ -1,39 +1,36 @@
-# Day 2 — The AI Agent Development Lifecycle
+# Day 2 — My first LLM call
 
-**Challenge:** 14 Days of AI Agents — Phase 1  
 **Project:** StudyBuddy  
 **Learning domain:** AI agents and agentic AI
 
-## Reading notes
-
-The article compares introducing an agent into a system with onboarding a new employee. The comparison helped me see why an agent needs a clear role, limited access and ongoing review.
-
-1. **Define the role.** Specify the goal, expected behavior and actions that need approval.
-2. **Provide tools and data.** Give the agent access only to the resources it needs. Enforce permissions in the tools themselves.
-3. **Evaluate before release.** Try normal requests, missing information and attempts to make the agent exceed its permissions.
-4. **Coordinate work.** Use a defined workflow or delegate tasks when multiple steps or specialists are useful.
-5. **Monitor and improve.** Record tool calls and outcomes, review failures and update the system when needed.
-
-The article discusses an agent mesh as one approach to coordinating multiple agents. A small project can start with a single agent and a few tools.
-
-## Applying this to StudyBuddy
-
-My proposed first task is answering a question from study notes.
-
-- **Input:** A student question and an approved collection of notes.
-- **Tool:** Search the notes for relevant passages.
-- **Action:** Answer using the passages and cite the source.
-- **Boundary:** If the notes lack an answer, say so. Keep the tool read-only.
-- **Review:** Check whether the cited passage supports the answer and record failed searches.
-
-### Example walkthrough
-
-A student asks how an agent uses a tool. StudyBuddy searches the notes, finds a relevant passage, and answers with a reference. If the search finds nothing useful, StudyBuddy asks for more material or says it cannot find the answer. This is a proposed flow, not a running implementation.
-
 ## What I learned
 
-An agent needs a defined purpose, controlled access and a way to evaluate its actions. For StudyBuddy, I would start with read-only search and check source support before adding more tools.
+- A virtual environment keeps this project's Python packages separate from other projects.
+- LangChain gives me a common interface for calling chat models and working with messages.
+- Groq receives the messages through an API. The API key belongs in a local `.env` file.
+- A system message sets the assistant's role, a human message contains the question, and an AI message contains the reply.
+- Temperature controls sampling variation. Lower values generally give steadier replies. Maximum tokens limits the length of the reply.
 
-## Reference
+## StudyBuddy setup
 
-[TechRadar Pro — Agentic AI is breaking the traditional software development rules](https://www.techradar.com/pro/agentic-ai-is-breaking-the-traditional-software-development-rules)
+I added `studybuddy/llm.py` with a `get_llm()` function that returns a Groq chat model. The model name, temperature and output limit can be changed when calling it.
+
+The `day02_demo.py` script asks the same question with a patient teacher, a strict examiner and a cricket-loving friend. It also compares the teacher at temperatures 0 and 1.
+
+## Experiment results
+
+Run `python day02_demo.py` after adding a Groq key to `.env`. Record the actual replies and observations here after running it.
+
+- Patient teacher
+- Strict examiner
+- Cricket friend
+- Temperature 0 compared with 1
+
+## References
+
+- [Python virtual environments](https://docs.python.org/3/library/venv.html)
+- [Groq quickstart](https://console.groq.com/docs/quickstart)
+- [Groq models](https://console.groq.com/docs/models)
+- [LangChain chat models](https://docs.langchain.com/oss/python/langchain/models)
+- [LangChain messages](https://docs.langchain.com/oss/python/langchain/messages)
+- [python-dotenv](https://pypi.org/project/python-dotenv/)

@@ -20,3 +20,21 @@ The [`data/`](data/) folder has short notes and links to public references about
 ## Project progress
 
 I’m building StudyBuddy step by step, starting with LLM basics and agent concepts. Python is the implementation language; the learning topic is AI agents and agentic AI.
+
+## Day 2 setup
+
+On Windows PowerShell, from the project folder
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Add your Groq API key to the local `.env` file, then run
+
+```powershell
+.\.venv\Scripts\python.exe day02_demo.py
+```
+
+The demo makes five API calls. See [Day 2 notes](daily/day02.md) for the exercise. Keep `.env` private.
