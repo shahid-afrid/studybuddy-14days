@@ -38,3 +38,7 @@ Add your Groq API key to the local `.env` file, then run
 ```
 
 The demo makes five API calls. See [Day 2 notes](daily/day02.md) for the exercise. Keep `.env` private.
+
+## Model choice
+
+StudyBuddy currently uses Groq's GPT OSS 120B. Set `LLM_PROVIDER=groq` in `.env` to use it. To use a local model, install [Ollama](https://ollama.com/download), run `ollama pull llama3.2`, and set `LLM_PROVIDER=ollama`. Then the same `get_llm()` call returns the local model. Run `python day03_compare.py` to compare both Groq models and the local model. See [Day 3 notes](daily/day03.md) for the first comparison.
