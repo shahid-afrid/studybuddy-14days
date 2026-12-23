@@ -8,16 +8,17 @@ I asked three questions at temperature 0 through the same LangChain interface. E
 
 | Model | Prompt 1 | Prompt 2 | Prompt 3 | Average time | Quality |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Groq GPT OSS 120B | 0.72 s | 0.41 s | 0.38 s | 0.50 s | 4/5 |
-| Groq GPT OSS 20B | 0.41 s | 0.59 s | 0.40 s | 0.47 s | 3/5 |
+| Groq GPT OSS 120B | 7.79 s | 0.43 s | 0.37 s | 2.86 s | 4/5 |
+| Groq GPT OSS 20B | 0.56 s | 0.39 s | 0.30 s | 0.42 s | 4/5 |
+| Local Ollama llama3.2 | 96.70 s | 1.42 s | 8.31 s | 35.48 s | 2/5 |
 
-Both models answered quickly. The 120B model correctly named Guido van Rossum and the early Python release. The 20B model corrected the creator but also said Python had *always* been maintained by the Python Software Foundation. That overstates the Foundation's role in Python's early history. For the missing-notes question, both suggested clarifying the question. StudyBuddy should still state clearly when its own notes cannot support an answer.
+Both Groq models corrected the Python claim in this run. The local model named Guido van Rossum but invented an earlier name, “Molder,” and said Python was renamed in 1994. For the missing-notes question, both Groq models suggested clarifying the question. The local model suggested trying to recall the missing passage, which would be risky for a source-based study assistant. StudyBuddy should state clearly when its notes cannot support an answer.
 
-I picked **GPT OSS 120B on Groq** as the current StudyBuddy default because it gave the stronger factual answer in this small comparison. The timing difference was negligible in these calls. This is a first impression, not a benchmark.
+I kept **GPT OSS 120B on Groq** as the current StudyBuddy default because it gave a factual answer and was responsive after the first call. The 20B model was also accurate in this run and was faster overall. The 120B first call took much longer, so the average is sensitive to startup latency. This is a first impression, not a benchmark.
 
 ## Local model attempt
 
-I prepared the Ollama integration and tried the same prompts with `llama3.2`. Ollama was not serving requests at the time, so all three local calls failed with a connection error. The table contains only completed calls. After Ollama is installed and `ollama pull llama3.2` succeeds, the script can be rerun to add local results.
+Ollama and `llama3.2` ran locally for all three prompts. The first call includes model loading time. The model files are stored in `D:\Ollama\models` because C: has little free space. I used a local Ollama server on port 11435 with `OLLAMA_MODELS` pointing to that folder.
 
 ## What I learned
 
